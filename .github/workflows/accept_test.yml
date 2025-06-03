@@ -1,7 +1,8 @@
 name: Accept Test
+# This workflow runs tests on succesful pull requests to the main branch.
 
 on:
-  pull_request:
+  push:
     branches: [ "main" ]
 
 permissions:
