@@ -1,0 +1,34 @@
+name: Accept Test (PRs Only)
+# This workflow runs tests on pull requests to the main branch.
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.11"
+    - name: Install dependencies
+      run: |
+        mkdir cache
+        mkdir temp
+        python -m pip install --upgrade pip
+        pip install pytest
+        pip install -r requirements.txt
+        for file in plugins/*; do
+            if [ -f "$file/requirements.txt" ]; then
+              pip3 install -r "$file/requirements.txt"
+            fi
+        done
+    - name: Test
+      run: |
+        pytest
